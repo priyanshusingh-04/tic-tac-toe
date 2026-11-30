@@ -1,4 +1,5 @@
-name: Deploy Tic Tac Toe
+
+name: Deploy Tic Tac Toe to GitHub Pages
 
 on:
   push:
