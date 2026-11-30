@@ -1,0 +1,469 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #0b1220;
+  --card: #111c2f;
+  --square: #1a2940;
+  --square-hover: #243752;
+  --blue: #38bdf8;
+  --yellow: #facc15;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #26364d;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.app-container {
+  width: min(92%, 650px);
+  margin: 0 auto;
+  padding: clamp(20px, 5vh, 50px) 0;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 35px);
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.logo-o {
+  color: var(--blue);
+}
+
+.logo-x {
+  color: var(--yellow);
+}
+
+.header h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: clamp(13px, 2vw, 15px);
+}
+
+/* =========================
+   PLAYER COLORS
+========================= */
+
+.blue {
+  color: var(--blue);
+}
+
+.yellow {
+  color: var(--yellow);
+}
+
+/* =========================
+   SCOREBOARD
+========================= */
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  margin-bottom: 24px;
+}
+
+.score-card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  padding: clamp(12px, 3vw, 20px) 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.score-symbol {
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 800;
+}
+
+.score-label {
+  font-size: clamp(10px, 2vw, 14px);
+  color: var(--muted);
+  text-align: center;
+}
+
+.score-number {
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-caption {
+  font-size: clamp(9px, 1.5vw, 11px);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   GAME CARD
+========================= */
+
+.game-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: clamp(14px, 3vw, 20px);
+  padding: clamp(14px, 4vw, 28px);
+}
+
+/* =========================
+   GAME HEADER
+========================= */
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.game-header h2 {
+  font-size: clamp(17px, 3vw, 22px);
+  margin-bottom: 6px;
+}
+
+.game-header p {
+  font-size: clamp(11px, 2vw, 14px);
+  color: var(--muted);
+}
+
+.round-badge {
+  font-size: clamp(10px, 1.8vw, 12px);
+  color: var(--blue);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 7px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* =========================
+   GAME STATUS
+========================= */
+
+.game-status {
+  min-height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.game-status p {
+  color: var(--muted);
+  font-size: clamp(13px, 2.5vw, 16px);
+}
+
+.current-symbol {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0 9px;
+}
+
+.winner-message {
+  font-size: clamp(16px, 3vw, 20px) !important;
+  font-weight: 700;
+}
+
+.draw-message {
+  font-size: clamp(15px, 3vw, 19px) !important;
+  font-weight: 700;
+  color: var(--yellow) !important;
+}
+
+/* =========================
+   RESPONSIVE GAME BOARD
+========================= */
+
+.game-board {
+  width: min(100%, 390px);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 12px);
+}
+
+.square {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+
+  background: var(--square);
+  border: 1px solid var(--border);
+  border-radius: clamp(8px, 2vw, 14px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Circle and cross marks */
+
+.mark {
+  display: block;
+  width: 92%;
+  height: 92%;
+  flex-shrink: 0;
+}
+
+.square-O {
+  color: var(--blue);
+}
+
+.square-X {
+  color: var(--yellow);
+}
+
+.square:not(:disabled):hover {
+  background: var(--square-hover);
+  transform: scale(1.03);
+}
+
+.square:disabled {
+  cursor: default;
+}
+
+.square:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Winning combination */
+
+.winning-square {
+  background: #293d56;
+  border: 2px solid var(--blue);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+}
+
+/* =========================
+   NEW ROUND BUTTON
+========================= */
+
+.new-round-btn {
+  display: block;
+  width: min(100%, 390px);
+
+  margin: 24px auto 0;
+  padding: clamp(12px, 2.5vw, 15px) 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--blue);
+  color: #071522;
+
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.new-round-btn:not(:disabled):hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.new-round-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.footer p {
+  margin-bottom: 8px;
+}
+
+.footer-note {
+  font-size: clamp(10px, 1.8vw, 12px);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .app-container {
+    width: min(85%, 620px);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .app-container {
+    width: 92%;
+  }
+
+  .game-card {
+    padding: 16px 12px;
+  }
+
+  .game-header {
+    gap: 8px;
+  }
+
+  .game-board {
+    gap: 7px;
+  }
+
+  .scoreboard {
+    gap: 7px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+  .app-container {
+    width: 94%;
+  }
+
+  .game-card {
+    padding: 12px 9px;
+  }
+
+  .round-badge {
+    padding: 6px 8px;
+  }
+
+  .score-card {
+    padding: 10px 4px;
+  }
+
+  .game-header {
+    align-items: flex-start;
+  }
+}
+
+/* =========================
+   LANDSCAPE MOBILE
+========================= */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .app-container {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .header {
+    margin-bottom: 15px;
+  }
+
+  .header .logo {
+    display: none;
+  }
+
+  .scoreboard {
+    margin-bottom: 12px;
+  }
+
+  .game-board {
+    max-width: 250px;
+  }
+
+  .game-status {
+    min-height: 30px;
+    margin-bottom: 8px;
+  }
+
+  .new-round-btn {
+    margin-top: 12px;
+  }
+
+  .footer {
+    margin-top: 12px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
